@@ -37,6 +37,9 @@ jobs:
           tools: composer:v2
           coverage: xdebug
 
+      - name: Setup Pun
+        uses: shipfastlabs/pun@0e703f0bc0e3d1b298c0f0e4d6379d05ac8fd70c # v0.4.10
+
       - name: Setup Node
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
         with:
@@ -49,7 +52,7 @@ jobs:
         run: composer config http-basic.composer.fluxui.dev "${{ secrets.FLUX_USERNAME }}" "${{ secrets.FLUX_LICENSE_KEY }}"
 
       - name: Install Dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+        run: pun install --no-interaction --prefer-dist --optimize-autoloader
 
       - name: Copy Environment File
         run: cp .env.example .env
